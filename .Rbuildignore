@@ -1,0 +1,12 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^doc$
+^Meta$
+.RData
+.Rhistory
+.gitignore
+.Rbuildignore
+.Rproj.user
+src/*.o
+src/*.so
+src/*.dll

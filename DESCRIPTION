@@ -1,0 +1,15 @@
+Package: SA25204138
+Type: Package
+Title: Example functions for 'Statistical Computing' course
+Version: 1.0
+Date: 2025-12-15
+Author: Shenrui Hua
+Maintainer: Shenrui Hua <2584641673@qq.com>
+Description: Several R and Rcpp function are included in this package for illustration. 
+License: GPL (>= 2)
+Imports: Rcpp, microbenchmark, glmnet, RcppArmadillo, ggplot2, tidyverse, reshape2, bootstrap, boot, tidyr, DAAG, twosamples, coda, linprog, dplyr, MCMCpack
+Suggests: knitr, rmarkdown
+LinkingTo: Rcpp, RcppArmadillo
+RoxygenNote: 7.3.3
+Encoding: UTF-8
+VignetteBuilder: knitr

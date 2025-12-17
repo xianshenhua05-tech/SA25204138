@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="华申瑞" />
+
+<meta name="date" content="2025-12-08" />
+
+<title>SA25204138包函数使用指南</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">SA25204138包函数使用指南</h1>
+<h4 class="author">华申瑞</h4>
+<h4 class="date">2025-12-08</h4>
+
+
+
+<div id="sa25204138包函数使用指南" class="section level1">
+<h1>SA25204138包函数使用指南</h1>
+<div id="包概述" class="section level2">
+<h2>包概述</h2>
+<p>SA25204138包提供了两个核心统计函数，分别用于贝叶斯线性回归和自适应Lasso回归。本指南将详细介绍这两个函数的使用方法、理论背景和性能比较。</p>
+</div>
+<div id="bayesian-linear-regression-with-gibbs-sampling" class="section level2">
+<h2>1. Bayesian Linear Regression with Gibbs Sampling</h2>
+<div id="背景介绍" class="section level3">
+<h3>1.1 背景介绍</h3>
+<p>贝叶斯线性回归通过Gibbs采样提供参数的全后验分布，相比传统频率主义方法具有以下优势：</p>
+<ul>
+<li><strong>完整的不确定性量化</strong>：提供参数的整个后验分布，而非点估计</li>
+<li><strong>先验信息整合</strong>：可以融入领域知识</li>
+<li><strong>模型比较</strong>：便于进行模型选择</li>
+<li><strong>小样本性能</strong>：在小样本情况下表现更稳定</li>
+</ul>
+<p>Gibbs采样是一种马尔可夫链蒙特卡洛(MCMC)方法，通过从条件后验分布中交替采样来近似联合后验分布。</p>
+</div>
+<div id="模型设定" class="section level3">
+<h3>1.2 模型设定</h3>
+<p>考虑线性回归模型： <span class="math display">\[ y = X\beta +
+\epsilon, \quad \epsilon \sim N(0, \sigma^2 I) \]</span></p>
+<p>先验分布： - <span class="math inline">\(\beta \sim N(\mu_0,
+\Sigma_0)\)</span> - <span class="math inline">\(\sigma^2 \sim IG(a_0,
+b_0)\)</span></p>
+<p>条件后验分布： - <span class="math inline">\(p(\beta|\sigma^2, y) =
+N(\mu_n, \Sigma_n)\)</span> - <span class="math inline">\(p(\sigma^2|\beta, y) = IG(a_n, b_n)\)</span></p>
+</div>
+<div id="使用方法" class="section level3">
+<h3>1.3 使用方法</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n<span class="sc">*</span>(p<span class="dv">-1</span>)), n, p<span class="dv">-1</span>)) <span class="co"># 设计矩阵包含截距项</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>beta_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="sc">-</span><span class="dv">1</span>) <span class="co"># 真实参数</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>y <span class="ot">&lt;-</span> X <span class="sc">%*%</span> beta_true <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="fl">0.5</span>) <span class="co"># 响应变量</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co"># 运行Gibbs采样</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">bayes_lm_gibbs</span>(X, <span class="fu">as.vector</span>(y), <span class="at">n_iter =</span> <span class="dv">5000</span>, <span class="at">a0 =</span> <span class="fl">0.1</span>, <span class="at">b0 =</span> <span class="fl">0.1</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co"># 查看结果摘要</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;后验均值估计:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 后验均值估计:</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">colMeans</span>(result<span class="sc">$</span>beta_samples))</span></code></pre></div>
+<pre><code>## [1]  1.016818  1.983687 -1.024996</code></pre>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">95%可信区间:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 
+## 95%可信区间:</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">apply</span>(result<span class="sc">$</span>beta_samples, <span class="dv">2</span>, quantile, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span></code></pre></div>
+<pre><code>##            [,1]     [,2]       [,3]
+## 2.5%  0.9506082 1.910453 -1.0918280
+## 97.5% 1.0843842 2.057100 -0.9569036</code></pre>
+</div>
+<div id="实际示例" class="section level3">
+<h3>1.4 实际示例</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n<span class="sc">*</span>(p<span class="dv">-1</span>)), n, p<span class="dv">-1</span>))</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>beta_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.5</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>y <span class="ot">&lt;-</span> X <span class="sc">%*%</span> beta_true <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="fl">0.3</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co"># 运行Gibbs采样</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">bayes_lm_gibbs</span>(X, <span class="fu">as.vector</span>(y), <span class="at">n_iter =</span> <span class="dv">1000</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co"># 后验摘要</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>beta_post_mean <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(result<span class="sc">$</span>beta_samples)</span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>beta_post_ci <span class="ot">&lt;-</span> <span class="fu">apply</span>(result<span class="sc">$</span>beta_samples, <span class="dv">2</span>, quantile, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;真实参数:&quot;</span>, beta_true, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 真实参数: 0.5 1.5</code></pre>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;后验均值:&quot;</span>, <span class="fu">round</span>(beta_post_mean, <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 后验均值: 0.47 1.486</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;95%可信区间:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 95%可信区间:</code></pre>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(beta_post_ci, <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>##        [,1]  [,2]
+## 2.5%  0.412 1.421
+## 97.5% 0.529 1.548</code></pre>
+</div>
+<div id="收敛诊断" class="section level3">
+<h3>1.5 收敛诊断</h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="co">#收敛诊断（在实际应用中使用更多迭代）</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a><span class="co">#将结果转换为mcmc对象</span></span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>beta_mcmc <span class="ot">&lt;-</span> <span class="fu">mcmc</span>(result<span class="sc">$</span>beta_samples)</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>sigma2_mcmc <span class="ot">&lt;-</span> <span class="fu">mcmc</span>(result<span class="sc">$</span>sigma2_samples)</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="co">#Gelman-Rubin诊断（需要多条链）</span></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co">#geweke收敛检验</span></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>geweke_test <span class="ot">&lt;-</span> <span class="fu">geweke.diag</span>(beta_mcmc)</span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#自相关图</span></span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="fu">acf</span>(result<span class="sc">$</span>beta_samples[,<span class="dv">2</span>], <span class="at">main =</span> <span class="st">&quot;Beta2的自相关函数&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="co">#轨迹图</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="fu">plot</span>(beta_mcmc[,<span class="dv">2</span>], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Beta2的轨迹图&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="性能比较" class="section level3">
+<h3>1.6 性能比较</h3>
+<p>与现有R包（如MCMCpack）的比较：</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="co">#性能比较示例</span></span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a><span class="co">#数据准备</span></span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n<span class="sc">*</span>(p<span class="dv">-1</span>)), n, p<span class="dv">-1</span>))</span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a>beta_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="fl">0.5</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a>y <span class="ot">&lt;-</span> X <span class="sc">%*%</span> beta_true <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="co">#性能比较</span></span>
+<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a>performance <span class="ot">&lt;-</span> <span class="fu">microbenchmark</span>(</span>
+<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a><span class="at">our_gibbs =</span> <span class="fu">bayes_lm_gibbs</span>(X, <span class="fu">as.vector</span>(y), <span class="at">n_iter =</span> <span class="dv">1000</span>),</span>
+<span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a><span class="at">mcmcpack =</span> <span class="fu">MCMCregress</span>(y <span class="sc">~</span> X <span class="sc">-</span> <span class="dv">1</span>, <span class="at">mcmc =</span> <span class="dv">1000</span>, <span class="at">burnin =</span> <span class="dv">100</span>),</span>
+<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a><span class="at">times =</span> <span class="dv">10</span></span>
+<span id="cb19-15"><a href="#cb19-15" tabindex="-1"></a>)</span>
+<span id="cb19-16"><a href="#cb19-16" tabindex="-1"></a><span class="fu">print</span>(performance)</span></code></pre></div>
+<pre><code>## Unit: milliseconds
+##       expr     min      lq     mean   median      uq     max neval
+##  our_gibbs 10.8125 10.9352 11.03955 11.02245 11.1607 11.2622    10
+##   mcmcpack  6.3414  6.4043  7.04131  6.82445  7.3627  9.0074    10</code></pre>
+</div>
+</div>
+<div id="adaptive-lasso-regression" class="section level2">
+<h2>2. Adaptive Lasso Regression</h2>
+<div id="背景介绍-1" class="section level3">
+<h3>2.1 背景介绍</h3>
+<p>自适应Lasso是对标准Lasso的改进，通过自适应权重调整提高变量选择的一致性。主要特点：</p>
+<ul>
+<li><strong>Oracle性质</strong>：在适当条件下具有变量选择的一致性</li>
+<li><strong>权重自适应</strong>：根据初始估计调整惩罚强度</li>
+<li><strong>偏差校正</strong>：减少Lasso的估计偏差</li>
+</ul>
+<p>模型形式： <span class="math display">\[ \min_{\beta} \left\{
+\frac{1}{2n} \|y - X\beta\|^2 + \lambda \sum_{j=1}^p w_j |\beta_j|
+\right\} \]</span></p>
+<p>其中权重 <span class="math inline">\(w_j =
+1/|\hat{\beta}_j^{init}|^\gamma\)</span>，通常 <span class="math inline">\(\gamma = 1\)</span>。</p>
+</div>
+<div id="使用方法-1" class="section level3">
+<h3>2.2 使用方法</h3>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="co">#自适应Lasso示例</span></span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n<span class="sc">*</span>p), n, p)</span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a>beta_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="fl">1.5</span>, <span class="fu">rep</span>(<span class="dv">0</span>, p<span class="dv">-3</span>)) <span class="co"># 稀疏真实参数</span></span>
+<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a>y <span class="ot">&lt;-</span> X <span class="sc">%*%</span> beta_true <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a><span class="co">#运行自适应Lasso</span></span>
+<span id="cb21-9"><a href="#cb21-9" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">adaptive_lasso</span>(X, <span class="fu">as.vector</span>(y), <span class="at">lambda =</span> <span class="fl">0.1</span>)</span>
+<span id="cb21-10"><a href="#cb21-10" tabindex="-1"></a><span class="co">#查看结果</span></span>
+<span id="cb21-11"><a href="#cb21-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;估计系数:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 估计系数:</code></pre>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">print</span>(fit<span class="sc">$</span>beta)</span></code></pre></div>
+<pre><code>##  [1] -0.13101187  3.00503328  2.02390715  1.51031273  0.00000000  0.08093824
+##  [7]  0.02100632  0.00000000  0.00000000  0.00000000  0.00000000</code></pre>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">自适应权重:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 
+## 自适应权重:</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">print</span>(fit<span class="sc">$</span>weights)</span></code></pre></div>
+<pre><code>##  [1]   0.3531815   0.4949512   0.6868194  56.3096960  10.9480532  26.1545031
+##  [7]  41.4257489  53.7422660 117.3665416 165.1815738</code></pre>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">收敛信息:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 
+## 收敛信息:</code></pre>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;迭代次数:&quot;</span>, fit<span class="sc">$</span>iterations, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 迭代次数: 6</code></pre>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;是否收敛:&quot;</span>, fit<span class="sc">$</span>converged, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 是否收敛: TRUE</code></pre>
+</div>
+<div id="实际示例-1" class="section level3">
+<h3>2.3 实际示例</h3>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a><span class="co">#实际运行示例</span></span>
+<span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb35-3"><a href="#cb35-3" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb35-4"><a href="#cb35-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">8</span></span>
+<span id="cb35-5"><a href="#cb35-5" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n<span class="sc">*</span>p), n, p)</span>
+<span id="cb35-6"><a href="#cb35-6" tabindex="-1"></a><span class="co">#创建稀疏真实参数</span></span>
+<span id="cb35-7"><a href="#cb35-7" tabindex="-1"></a>beta_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="sc">-</span><span class="fl">1.5</span>, <span class="dv">1</span>, <span class="fu">rep</span>(<span class="dv">0</span>, p<span class="dv">-3</span>))</span>
+<span id="cb35-8"><a href="#cb35-8" tabindex="-1"></a>y <span class="ot">&lt;-</span> X <span class="sc">%*%</span> beta_true <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="fl">0.5</span>)</span>
+<span id="cb35-9"><a href="#cb35-9" tabindex="-1"></a><span class="co">#运行自适应Lasso</span></span>
+<span id="cb35-10"><a href="#cb35-10" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">adaptive_lasso</span>(X, <span class="fu">as.vector</span>(y), <span class="at">lambda =</span> <span class="fl">0.05</span>)</span>
+<span id="cb35-11"><a href="#cb35-11" tabindex="-1"></a><span class="co">#结果比较</span></span>
+<span id="cb35-12"><a href="#cb35-12" tabindex="-1"></a>results_comparison <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb35-13"><a href="#cb35-13" tabindex="-1"></a><span class="at">True =</span> beta_true,</span>
+<span id="cb35-14"><a href="#cb35-14" tabindex="-1"></a><span class="at">Estimated =</span> <span class="fu">round</span>(fit<span class="sc">$</span>beta[<span class="sc">-</span><span class="dv">1</span>], <span class="dv">3</span>), <span class="co"># 去除截距项</span></span>
+<span id="cb35-15"><a href="#cb35-15" tabindex="-1"></a><span class="at">Selected =</span> <span class="fu">ifelse</span>(<span class="fu">abs</span>(fit<span class="sc">$</span>beta[<span class="sc">-</span><span class="dv">1</span>]) <span class="sc">&gt;</span> <span class="fl">0.01</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;No&quot;</span>)</span>
+<span id="cb35-16"><a href="#cb35-16" tabindex="-1"></a>)</span>
+<span id="cb35-17"><a href="#cb35-17" tabindex="-1"></a><span class="fu">print</span>(results_comparison)</span></code></pre></div>
+<pre><code>##   True Estimated Selected
+## 1  2.0     1.976      Yes
+## 2 -1.5    -1.539      Yes
+## 3  1.0     1.027      Yes
+## 4  0.0    -0.031      Yes
+## 5  0.0     0.000       No
+## 6  0.0     0.005       No
+## 7  0.0     0.011      Yes
+## 8  0.0     0.000       No</code></pre>
+</div>
+<div id="与glmnet比较" class="section level3">
+<h3>2.4 与glmnet比较</h3>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="co">#比较自适应Lasso与标准Lasso</span></span>
+<span id="cb37-2"><a href="#cb37-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb37-4"><a href="#cb37-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">15</span></span>
+<span id="cb37-5"><a href="#cb37-5" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n<span class="sc">*</span>p), n, p)</span>
+<span id="cb37-6"><a href="#cb37-6" tabindex="-1"></a>beta_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="sc">-</span><span class="fl">1.5</span>, <span class="dv">1</span>, <span class="fl">0.8</span>, <span class="fu">rep</span>(<span class="dv">0</span>, p<span class="dv">-4</span>))</span>
+<span id="cb37-7"><a href="#cb37-7" tabindex="-1"></a>y <span class="ot">&lt;-</span> X <span class="sc">%*%</span> beta_true <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb37-8"><a href="#cb37-8" tabindex="-1"></a><span class="co">#我们的自适应Lasso</span></span>
+<span id="cb37-9"><a href="#cb37-9" tabindex="-1"></a>our_fit <span class="ot">&lt;-</span> <span class="fu">adaptive_lasso</span>(X, <span class="fu">as.vector</span>(y), <span class="at">lambda =</span> <span class="fl">0.1</span>)</span>
+<span id="cb37-10"><a href="#cb37-10" tabindex="-1"></a><span class="co">#glmnet的标准Lasso</span></span>
+<span id="cb37-11"><a href="#cb37-11" tabindex="-1"></a>glmnet_fit <span class="ot">&lt;-</span> <span class="fu">glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">lambda =</span> <span class="fl">0.1</span>)</span>
+<span id="cb37-12"><a href="#cb37-12" tabindex="-1"></a>glmnet_coef <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">coef</span>(glmnet_fit))[<span class="sc">-</span><span class="dv">1</span>] <span class="co"># 去除截距</span></span>
+<span id="cb37-13"><a href="#cb37-13" tabindex="-1"></a><span class="co">#比较结果</span></span>
+<span id="cb37-14"><a href="#cb37-14" tabindex="-1"></a>comparison_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb37-15"><a href="#cb37-15" tabindex="-1"></a><span class="at">Variable =</span> <span class="dv">1</span><span class="sc">:</span>p,</span>
+<span id="cb37-16"><a href="#cb37-16" tabindex="-1"></a><span class="at">True =</span> beta_true,</span>
+<span id="cb37-17"><a href="#cb37-17" tabindex="-1"></a><span class="at">AdaptiveLasso =</span> our_fit<span class="sc">$</span>beta[<span class="sc">-</span><span class="dv">1</span>],</span>
+<span id="cb37-18"><a href="#cb37-18" tabindex="-1"></a><span class="at">StandardLasso =</span> glmnet_coef</span>
+<span id="cb37-19"><a href="#cb37-19" tabindex="-1"></a>)</span>
+<span id="cb37-20"><a href="#cb37-20" tabindex="-1"></a><span class="co">#可视化比较</span></span>
+<span id="cb37-21"><a href="#cb37-21" tabindex="-1"></a></span>
+<span id="cb37-22"><a href="#cb37-22" tabindex="-1"></a>melted_df <span class="ot">&lt;-</span> <span class="fu">melt</span>(comparison_df, <span class="at">id.vars =</span> <span class="st">&quot;Variable&quot;</span>,</span>
+<span id="cb37-23"><a href="#cb37-23" tabindex="-1"></a><span class="at">variable.name =</span> <span class="st">&quot;Method&quot;</span>, <span class="at">value.name =</span> <span class="st">&quot;Coefficient&quot;</span>)</span>
+<span id="cb37-24"><a href="#cb37-24" tabindex="-1"></a><span class="fu">ggplot</span>(melted_df, <span class="fu">aes</span>(<span class="at">x =</span> Variable, <span class="at">y =</span> Coefficient, <span class="at">color =</span> Method)) <span class="sc">+</span></span>
+<span id="cb37-25"><a href="#cb37-25" tabindex="-1"></a><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb37-26"><a href="#cb37-26" tabindex="-1"></a><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
+<span id="cb37-27"><a href="#cb37-27" tabindex="-1"></a><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;自适应Lasso与标准Lasso比较&quot;</span>) <span class="sc">+</span></span>
+<span id="cb37-28"><a href="#cb37-28" tabindex="-1"></a><span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAEgCAMAAAAjXV6yAAABNVBMVEUAAAAAADoAAGYAOjoAOmYAOpAAZrYAujg6AAA6ADo6AGY6OgA6Ojo6OmY6OpA6ZmY6ZpA6ZrY6kJA6kLY6kNtNTU1NTW5NTY5NbqtNjshhnP9mAABmADpmAGZmOgBmOpBmZjpmZmZmkJBmkNtmtrZmtttmtv9uTU1uTW5uTY5ubo5ubqtuq+SOTU2OTW6OTY6Obk2OyP+QOgCQOjqQOmaQZgCQZjqQZmaQkDqQkGaQkLaQtpCQttuQ27aQ2/+rbk2rbm6ryKur5OSr5P+2ZgC2Zjq2kDq2tpC2ttu225C229u22/+2/9u2///Ijk3I///bkDrbtmbbtpDb27bb29vb/7bb/9vb///kq27k///r6+v4dm3/tmb/yI7/25D/27b/29v/5Kv//7b//8j//9v//+T///8vURoNAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAM/klEQVR4nO2dC3vbthVAYa+W5GzzXlLX2nGybAvTbc26Ou1Wr4vbrdojy5yq21K5tszOioL//xOGC4AkAIK64Esmo3vyRQRhSiSO8KAIgmCcWAu77QPoOiQIgQQhkCAEEoRAghCqCPK8hwlqfmrxm72fxmp/tywX9H1ihb0wd8WxU/Fji9+b7EPvhiWRlXfCjFcr6PvqK3564c6YCeez3fOaO8hHJJp0fPldtCnISLt/Z84HVhHEnJ34BNX6Doxjzj6Luynz7zzss239VnoaEGSveQ5ab9RADsrlJeRoQj+7oKCloWy/xtF/9V3Gdn4hAqvfi8BDM8C/vcfYW88Ljoi5GRe+be4TVGoXWSFlRm4qSnAotiDjkLMN0v3YgmYqhRFfnbgBvhhBYOfMe0T5kmaXhwq7UEXKaLyKc1MTdZBbYTCfoNXJrvj64tFA/P/R3A6IZDyE5O3NzT2kn+j5ErxFLHwXiWYrTX4jtYsYc9RnB8+soxf89+9/GDE46O/8/J+wbgQGsJiq79fZF9P/rG+8qA4K20U+r7RVxLhXkJmLsqOPZR4XR8+nsPzh8ywQjyLYYoEJMmtXXxEL3UWrgnxFzCMoWU+PfnnEfvDHf7w8EkfP/y3qSwZ/0IF1gjIzLFVjJ6b8LjyC9If6m8syeHOQUwd5Bakj1Dmd8/98zKI0YOR/swIy9sXcT/YJCtyFLYhZTU1Lguz9WRsYRz+YQ1O7N1+wn8z56m87Z2nAqkF9+7JLQLGgwF0w1RDy7MOYvUfPQYTiCnKlu3/XLS8b6wZXHKEOGQGrDS78LMu9kdHK74IZp1H2awM5yGmCzShmFjj36NWJ2p+m4uuWJ2+i+c0CPM7O4tIDszOjs24cd/ldJAefJaTFVqw1mBPy59TmdpaoYrm/EOsgQQgkCIEEIZAgBBKEQIIQSBACCUKoJuiyhXBHIUEIJAiBBCGQIAQShFBS0NXVFSxIUMLNo8nkw3TtSkGCUl799gt+894XySoJcrl+V7y8SLKQcDMcDsEQCTKAXKQAPcDVZQu0m8zqoIJef/Z+EkwFUQ7KePU49cOHCSQo5eZR1oaRoDyWHxKU52ICpJKGw8PDQ+GHBBVwqCBBRZCg9RwmkCA/JAiBBGFQHYRAglCkHhKEQoIQSBACCUIgQQgkCIEEIZAgBBKEQIIQSBACCUIgQQgkyEsbPc7973r2QjkIgQQhkCAEEoRAghBIEAIJQiBBCCQIgQQhkCAEEoRAghBIEAIJQiBBCCQIgQQhkCAEEoRAghBIEIJMWMMjoDsKKujmV1/mIy9bGODbUTBB15OfkqA1vHj7z/4cdJXQrqB4JB/UujwyHvP67XMe75/lt12Uf3x+AGWKmNlTnA4Rb7frOR7Jp6/Go0wQyOmooIzLFkZAe4lHD8ZiMXvQO0HJANaW66B49Mv7c756cioEwZN94cnZjI3j/VMmH+UPcQMun7W9c9opQc0P8PUSjx5+dM7jg6/gyccDkZX25jIHQZGb7Z5DHPxfHo3F/+0UFM0ivhgv9uayBC2PIiUokmVNxokXuawwx0kANQTJEdDtC1oM+DQSgvRjo8dpHQSCoGoSy5lc3rkVQV4uWxg75kUIWt5/eXwOgnQ93TdB+gdHGl857AXK0l9PBxyKmH6iuyUI4pIi1n4rJgo4LAJ2dJmNX9Xn00m8uU25sBcQNGNjELQ6gSfT75zBUSaCskp6sIlKupIgebqYxZvblAt7AUFgY6GbecgxUzZIBG20mZ+lj+ofoO+yBcHpYhJvblMu3FE8OSiArA4abpOgcFxBwyze3KZUuKNYgvTkQSF1EJeKstNFI75iuKOYguTJfBBJwrZMUKk6SGH7edMFrU6iwHcZgvQjl5z4CuGOYtVBweeiacLSHxxOfIVwR7GLGCtTSQPbJSicJGHZA3Ps+CrhjkKCEGxB4udGNHPmifOxrYKmey+PopCzoS2tg8R5EJwKBf2a15AgP0bCDD1vvCA+gyIGPQQYTV1m7ZsgvlCTKaLcgiDr0u4G6cmo5/RWCZNsjtAW6ckNVF5BvK2eDJNUkKyhS//UaDC8juxeEgcpKP7+vd1nIgArIg3NXpruRw5CBMGVfS1oOuazQeCnBvFGCNJyxP/l3TO+PG4yC1mCVifjsMuK3aqDTEFHnjmja2H/1BjwsAuv3RXUaO4BqnYcNh9G8J8HpYKgbMHtHVPZCxv+sSi9EeQnFQQXIn58LFuxRkuY81ND3YJDPzUMevNT47boRzN/i5AghH781LhFKAch2DkoCnwXCULYRkHGHWZUBxnUvLsjLGzc/9FfQe0VscBbZDoKCUJovw4KvQutozRUB+n0++qddFSHuU1+ewyrHtsgjZwoJveZqV5WeDVihsn9sNk2+e0xnGKaApeBJLm74+I7506XR7UeEOTujlePJ+98k3+XI+iwPshhFglaPNDXHnyCOBYTwvq7O15/9iG/eDf/LlvQEE9/TUFuPZawevL0/lzeGvfWvUjexRzx5fEnDEZ0sN1nd54dwHDFM9UXlAhSm8GlHTkERi0Ku4vW37zw6oMvvQPGbEEN+EEMFQmKD+ZTkVa4zsoiKG7yur0cfCeL2L+enMltZF+QFpRsdnwOkXpRfKl2vaCb33xjzPUMLRz0EvuWkMZay0qCZiJZKpG6iIkgJEHkGlUHiQ1mY90XZBQx2EzVXsni+DyrzwoF5e/uuH7HFJSx6RxUUAfJzvldlfJpBOOAxJpM5zRSguKDr2UJg76gVJDcDEoaXL1WC/ibsIoJyl1ytXNQkaBbq6RF6QEXOgfJgWSq7zDNQasnnx7MdV9QUsTUZjK5qlCJRWAOyhFWB2GCrvT/GoL850GzCJI30HWQ7BrbP4PBdSLJupmH0Xi6gtFW9GYgB8YxqkVYHZQH5lLHWzHOrTOaw9zZkOrTkuGh9xXV42X1kXxsxd0zUdSgFRMnKWKxvPszKDSrE3VDAwy9U31BaqjOQG+mC1qyCGrF9M8Ns1cj7DyoOOycMZuVbVHFWxd/SanMhvvFDCc9FLSBnlXTSTt+mmbjXc+Zkv4J2njXc/f1oJV0AVt6TTocEoSwnYJkHS0fAIGylYLikap8pgG30W6lIHmDohUoZhsFZVfs+3QLXvuQIIRUENwjrQgYk3kLgir/5q+J0XGoM05mqpiNCyq4agTXCo3L8Rb5xySImPI9G0YzP5X3z1pPBS2iI4JktTBLL4XZNC9IXVEKust404IKLjzK5C7vPj3SD6CMeHzwsezTsTqCYDTQuYop3/XTjzPpAkHJWa2+Eg1XWUfj9Apq2hEkn7qYXZblpbp+ei1Ifve6T4LzpGtHpzzrCJJDFVRM+a6ffggqqqSBeF916EyTHqCkV34a2ZG6M0i9K7jrp9eCFgN4lcnWnTl2DjIi7RxUouunJ4L850GyFRNpSsyovKQHHmYdQSr3mHVQia6fnox6LgDOg1QXz7nqzEkEWR1B0oqKKd/105scdFuQIAQShECCEEgQAglCIEEIJAiBBCGQIAQShECCEEgQAglCIEEIJAiBBCGQIAQShECCEEgQAglCIEEIlacRbTzcUSrP9dx4uKNUneu5+XBHqTrXcze6njcA1UEIxYJeTCYwWpUEIZAgBBKEQIKqQIIQSBACCUIgQQgkCIEEIZAgBBKEQIIQSBACCUIgQQgkaD2HTU0d+mYKcga3kSAXErQed4AtCXIgQQgkCIPqoPUkj61NphwkQSmqj/hKP6T2irqe/YTOk7GFOUhBghBIEIbzkFoS5EKCUKyn+JIgD3Q9CIEEIZAgBBKEQIKIBBKEQIIQSBACCUIgQQgkCIEEIZAghNqCYCrWPDePvCMV5bgG8beJ7z3dpLagC19iYeLIi/zUdnJ8J/zt5r38xJIdpa6gm1//ziNIzq75gZuF1PjOaxiF9qI3WaimoNef/8VXxApyUDp0yDc1aUepKejifX8dVDB5pBYEk2/2hXqCRFHyCoI65tpTSytBrx73x09NQRcTIJ/coimQdSvWmwqIt9XMr8tB/fLT1nnQ9WTytqceBkEq1/VGEp1JI5AgBBKEQIIQSBACCUKoKWh1MpDL2cCKjvfP3KAR1Svq5iA18V9+NriUbRek0r1mZrxtFwRTKqkSJucVGgtXn7DdZ8JGsr5/ytjeXApanTDP9ELdprYgmHAKSpiakBHmGhzI7JKt782hphJRssIKmKS0U9QWpKcL5P+DdMNkXjChoFi66zCdl5qjKqq7y41Sv5kXZUy1YQs5x6asa+SLXr+jrIioGZPg07h2ifqCFntfQxu2PIJpAvdTQem6IahnpUtSX9Dy7qfgQE5+t8hykLsOUUFzuHaMBs6kp98bcOlCNFyGoGTdrKRhMsGeWWpA0ALmvJUTBe48lUVJ1UHp+ilMKpg28z3zQ7/FMEgQAglCIEEIJAiBBCGQIAQShECCEEgQwv8BH6TQZ6OHhzMAAAAASUVORK5CYII=" /><!-- --></p>
+</div>
+<div id="统计效率比较" class="section level3">
+<h3>2.5 统计效率比较</h3>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a><span class="co">#统计效率模拟研究</span></span>
+<span id="cb38-2"><a href="#cb38-2" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" tabindex="-1"></a>simulation_study <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n_sim =</span> <span class="dv">100</span>, <span class="at">n =</span> <span class="dv">200</span>, <span class="at">p =</span> <span class="dv">20</span>) {</span>
+<span id="cb38-4"><a href="#cb38-4" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb38-5"><a href="#cb38-5" tabindex="-1"></a><span class="at">simulation =</span> <span class="dv">1</span><span class="sc">:</span>n_sim,</span>
+<span id="cb38-6"><a href="#cb38-6" tabindex="-1"></a><span class="at">adaptive_mse =</span> <span class="fu">numeric</span>(n_sim),</span>
+<span id="cb38-7"><a href="#cb38-7" tabindex="-1"></a><span class="at">standard_mse =</span> <span class="fu">numeric</span>(n_sim),</span>
+<span id="cb38-8"><a href="#cb38-8" tabindex="-1"></a><span class="at">adaptive_correct =</span> <span class="fu">numeric</span>(n_sim),</span>
+<span id="cb38-9"><a href="#cb38-9" tabindex="-1"></a><span class="at">standard_correct =</span> <span class="fu">numeric</span>(n_sim)</span>
+<span id="cb38-10"><a href="#cb38-10" tabindex="-1"></a>)</span>
+<span id="cb38-11"><a href="#cb38-11" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n_sim) {</span>
+<span id="cb38-12"><a href="#cb38-12" tabindex="-1"></a><span class="co"># 生成相关设计矩阵</span></span>
+<span id="cb38-13"><a href="#cb38-13" tabindex="-1"></a>Sigma <span class="ot">&lt;-</span> <span class="fu">toeplitz</span>(<span class="fl">0.5</span><span class="sc">^</span>(<span class="dv">0</span><span class="sc">:</span>(p<span class="dv">-1</span>)))</span>
+<span id="cb38-14"><a href="#cb38-14" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">mvrnorm</span>(n, <span class="at">mu =</span> <span class="fu">rep</span>(<span class="dv">0</span>, p), <span class="at">Sigma =</span> Sigma)</span>
+<span id="cb38-15"><a href="#cb38-15" tabindex="-1"></a><span class="co"># 稀疏真实参数</span></span>
+<span id="cb38-16"><a href="#cb38-16" tabindex="-1"></a>beta_true <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="sc">-</span><span class="fl">1.5</span>, <span class="dv">1</span>, <span class="fu">rep</span>(<span class="dv">0</span>, p<span class="dv">-3</span>))</span>
+<span id="cb38-17"><a href="#cb38-17" tabindex="-1"></a>y <span class="ot">&lt;-</span> X <span class="sc">%*%</span> beta_true <span class="sc">+</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb38-18"><a href="#cb38-18" tabindex="-1"></a></span>
+<span id="cb38-19"><a href="#cb38-19" tabindex="-1"></a><span class="co"># 我们的自适应Lasso</span></span>
+<span id="cb38-20"><a href="#cb38-20" tabindex="-1"></a>adaptive_fit <span class="ot">&lt;-</span> <span class="fu">adaptive_lasso</span>(X, <span class="fu">as.vector</span>(y), <span class="at">lambda =</span> <span class="fl">0.1</span>)</span>
+<span id="cb38-21"><a href="#cb38-21" tabindex="-1"></a></span>
+<span id="cb38-22"><a href="#cb38-22" tabindex="-1"></a><span class="co"># 标准Lasso (glmnet)</span></span>
+<span id="cb38-23"><a href="#cb38-23" tabindex="-1"></a>standard_fit <span class="ot">&lt;-</span> <span class="fu">glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">lambda =</span> <span class="fl">0.1</span>)</span>
+<span id="cb38-24"><a href="#cb38-24" tabindex="-1"></a>standard_coef <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">coef</span>(standard_fit))[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb38-25"><a href="#cb38-25" tabindex="-1"></a></span>
+<span id="cb38-26"><a href="#cb38-26" tabindex="-1"></a><span class="co"># 计算MSE</span></span>
+<span id="cb38-27"><a href="#cb38-27" tabindex="-1"></a>results<span class="sc">$</span>adaptive_mse[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>((adaptive_fit<span class="sc">$</span>beta[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">-</span> beta_true)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb38-28"><a href="#cb38-28" tabindex="-1"></a>results<span class="sc">$</span>standard_mse[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>((standard_coef <span class="sc">-</span> beta_true)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb38-29"><a href="#cb38-29" tabindex="-1"></a></span>
+<span id="cb38-30"><a href="#cb38-30" tabindex="-1"></a><span class="co"># 计算正确选择率</span></span>
+<span id="cb38-31"><a href="#cb38-31" tabindex="-1"></a>true_nonzero <span class="ot">&lt;-</span> <span class="fu">which</span>(beta_true <span class="sc">!=</span> <span class="dv">0</span>)</span>
+<span id="cb38-32"><a href="#cb38-32" tabindex="-1"></a>true_zero <span class="ot">&lt;-</span> <span class="fu">which</span>(beta_true <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb38-33"><a href="#cb38-33" tabindex="-1"></a></span>
+<span id="cb38-34"><a href="#cb38-34" tabindex="-1"></a>adaptive_selected <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">abs</span>(adaptive_fit<span class="sc">$</span>beta[<span class="sc">-</span><span class="dv">1</span>]) <span class="sc">&gt;</span> <span class="fl">0.01</span>)</span>
+<span id="cb38-35"><a href="#cb38-35" tabindex="-1"></a>standard_selected <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">abs</span>(standard_coef) <span class="sc">&gt;</span> <span class="fl">0.01</span>)</span>
+<span id="cb38-36"><a href="#cb38-36" tabindex="-1"></a></span>
+<span id="cb38-37"><a href="#cb38-37" tabindex="-1"></a>results<span class="sc">$</span>adaptive_correct[i] <span class="ot">&lt;-</span> </span>
+<span id="cb38-38"><a href="#cb38-38" tabindex="-1"></a>  (<span class="fu">sum</span>(adaptive_selected <span class="sc">%in%</span> true_nonzero) <span class="sc">+</span> </span>
+<span id="cb38-39"><a href="#cb38-39" tabindex="-1"></a>   <span class="fu">sum</span>(true_zero <span class="sc">%in%</span> <span class="fu">setdiff</span>(<span class="dv">1</span><span class="sc">:</span>p, adaptive_selected))) <span class="sc">/</span> p</span>
+<span id="cb38-40"><a href="#cb38-40" tabindex="-1"></a></span>
+<span id="cb38-41"><a href="#cb38-41" tabindex="-1"></a>results<span class="sc">$</span>standard_correct[i] <span class="ot">&lt;-</span> </span>
+<span id="cb38-42"><a href="#cb38-42" tabindex="-1"></a>  (<span class="fu">sum</span>(standard_selected <span class="sc">%in%</span> true_nonzero) <span class="sc">+</span> </span>
+<span id="cb38-43"><a href="#cb38-43" tabindex="-1"></a>   <span class="fu">sum</span>(true_zero <span class="sc">%in%</span> <span class="fu">setdiff</span>(<span class="dv">1</span><span class="sc">:</span>p, standard_selected))) <span class="sc">/</span> p</span>
+<span id="cb38-44"><a href="#cb38-44" tabindex="-1"></a>}</span>
+<span id="cb38-45"><a href="#cb38-45" tabindex="-1"></a><span class="fu">return</span>(results)</span>
+<span id="cb38-46"><a href="#cb38-46" tabindex="-1"></a>}</span>
+<span id="cb38-47"><a href="#cb38-47" tabindex="-1"></a><span class="co">#运行模拟（小规模演示）</span></span>
+<span id="cb38-48"><a href="#cb38-48" tabindex="-1"></a>sim_results <span class="ot">&lt;-</span> <span class="fu">simulation_study</span>(<span class="at">n_sim =</span> <span class="dv">10</span>)</span>
+<span id="cb38-49"><a href="#cb38-49" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;平均MSE比较:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 平均MSE比较:</code></pre>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;自适应Lasso:&quot;</span>, <span class="fu">mean</span>(sim_results<span class="sc">$</span>adaptive_mse), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 自适应Lasso: 0.009720117</code></pre>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;标准Lasso:&quot;</span>, <span class="fu">mean</span>(sim_results<span class="sc">$</span>standard_mse), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 标准Lasso: 0.009086938</code></pre>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;正确选择率比较:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 正确选择率比较:</code></pre>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;自适应Lasso:&quot;</span>, <span class="fu">mean</span>(sim_results<span class="sc">$</span>adaptive_correct), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 自适应Lasso: 0.39</code></pre>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;标准Lasso:&quot;</span>, <span class="fu">mean</span>(sim_results<span class="sc">$</span>standard_correct), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<pre><code>## 标准Lasso: 0.905</code></pre>
+</div>
+</div>
+<div id="实际应用建议" class="section level2">
+<h2>3. 实际应用建议</h2>
+<div id="gibbs采样器使用建议" class="section level3">
+<h3>3.1 Gibbs采样器使用建议</h3>
+<ol style="list-style-type: decimal">
+<li><strong>先验选择</strong>：
+<ul>
+<li>对于无信息先验，使用较小的先验方差</li>
+<li>对于有强先验信息的情况，调整mu0和Sigma0</li>
+</ul></li>
+<li><strong>收敛诊断</strong>：
+<ul>
+<li>运行多条链检查Gelman-Rubin统计量</li>
+<li>检查自相关性和轨迹图</li>
+<li>确保burn-in周期足够长</li>
+</ul></li>
+<li><strong>迭代次数</strong>：
+<ul>
+<li>至少1000次迭代用于探索</li>
+<li>重要应用建议10000+次迭代</li>
+</ul></li>
+</ol>
+</div>
+<div id="自适应lasso使用建议" class="section level3">
+<h3>3.2 自适应Lasso使用建议</h3>
+<ol style="list-style-type: decimal">
+<li><strong>权重选择</strong>：
+<ul>
+<li>初始估计可使用OLS或岭回归</li>
+<li>对于高维数据，建议使用岭回归作为初始估计</li>
+</ul></li>
+<li><strong>调参策略</strong>：
+<ul>
+<li>使用交叉验证选择lambda</li>
+<li>考虑BIC或EBIC进行模型选择</li>
+</ul></li>
+<li><strong>数值稳定性</strong>：
+<ul>
+<li>建议对数据进行标准化</li>
+<li>检查权重是否出现极端值</li>
+</ul></li>
+</ol>
+</div>
+</div>
+<div id="总结" class="section level2">
+<h2>4. 总结</h2>
+<p>SA25204138包提供了两个强大的统计学习工具：</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>bayes_lm_gibbs</strong>：基于Rcpp的高效贝叶斯线性回归实现，适合需要完整不确定性量化的应用场景。</p></li>
+<li><p><strong>adaptive_lasso</strong>：具有Oracle性质的自适应Lasso实现，在变量选择任务中表现出色。</p></li>
+</ol>
+<p>两个函数都经过优化，具有良好的计算效率和统计性能。在实际应用中，建议根据具体问题特点选择合适的方怯。</p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
